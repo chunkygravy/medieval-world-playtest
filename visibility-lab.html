@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medieval World · Visibility Laboratory</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#17241e;color:#e9e9d6;--gold:#d7bb78;--edge:#536655;--panel:#24372e}*{box-sizing:border-box}body{margin:0}main{max-width:800px;margin:auto;padding:14px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:1.42rem;color:#ebdfb5;margin:0}a{color:#ddca90}p{margin:9px 0;color:#bdcbb9;line-height:1.45}.modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}button{font:inherit;min-height:44px;border:1px solid var(--edge);border-radius:6px;background:#30463a;color:inherit;padding:9px 8px;cursor:pointer;touch-action:manipulation}button[aria-pressed=true]{background:var(--gold);color:#22291d;font-weight:650;border-color:var(--gold)}button:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.stage{border:1px solid var(--edge);background:#344838;padding:4px;display:flex;justify-content:center}canvas{display:block;image-rendering:pixelated;touch-action:manipulation}#game{width:100%;height:auto;max-width:640px}.panel{border:1px solid var(--edge);border-radius:6px;background:var(--panel);padding:12px;margin-top:10px}.status{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.pos{font-weight:700;color:#f0ddae}.hidden{color:#e8c884}.ready{color:#b8d9b2}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,290px);margin:12px auto 3px}.pad button{font-size:1.25rem;touch-action:none;user-select:none}.pad .up{grid-column:2}.pad .left{grid-row:2;grid-column:1}.pad .stop{grid-row:2;grid-column:2}.pad .right{grid-row:2;grid-column:3}.pad .down{grid-row:3;grid-column:2}.guide{font-size:.88rem;min-height:2.6em}.inset{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.inset[hidden]{display:none}.inset canvas{width:144px;height:144px;border:1px solid var(--edge)}.inset .desc{flex:1;min-width:130px;font-size:.88rem}.small{font-size:.84rem;color:#a9b9ab}footer{margin:14px 0;color:#a9b9ab;font-size:.84rem}@media(min-width:600px){.action-area{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}.pad{margin:0 auto}.modes{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><main><header><h1>Visibility Laboratory · v0.2</h1><a href="./elevation-lab.html">Elevation lab</a></header><p>Walk along the low path behind the raised ridge. Switch visibility methods while the character is hidden.</p><div class="modes"><button id="reveal" aria-pressed="true">Local reveal</button><button id="silhouette" aria-pressed="false">X-ray silhouette</button><button id="inset" aria-pressed="false">Ground inset</button><button id="none" aria-pressed="false">No assistance</button></div><div class="stage"><canvas id="game" width="320" height="232" tabindex="0" aria-label="Terrain with a traveler and a low path behind a raised ridge"></canvas></div><div id="insetPanel" class="panel inset" hidden><canvas id="ground" width="112" height="112" aria-label="Overhead view of the character and nearby ground"></canvas><div class="desc"><strong>Local overhead view</strong><p>Shows the 7×7 tile area around the traveler. Rocks and higher ground stay in the main view. Tap a tile here to navigate.</p></div></div><section class="panel"><div class="status"><span class="pos" id="pos">X 1 · Y 3 · Z 0</span><span id="status" class="ready" aria-live="polite">Visible</span></div><p class="guide" id="guide">A small window reveals the traveler and nearby ground when genuine foreground scenery blocks the character.</p><div class="action-area"><div><div class="actions"><button id="hiddenSpot">Go behind ridge</button><button id="walkAcross">Walk across</button><button id="stairs">Climb ridge</button><button id="reset">Return to start</button></div><p class="small">Tap a visible tile or hold a direction. Keyboard: arrows / WASD.</p></div><div class="pad" aria-label="Movement controls"><button class="up" data-dir="0,-1" aria-label="Walk north">↑</button><button class="left" data-dir="-1,0" aria-label="Walk west">←</button><button id="stop" class="stop" aria-label="Stop walking">■</button><button class="right" data-dir="1,0" aria-label="Walk east">→</button><button class="down" data-dir="0,1" aria-label="Walk south">↓</button></div></div></section><footer>Fixed 16×16 tiles · 16 px per Z. Experimental route and stairs only; not the persistent game world. 16×16 art: <a href="https://merchant-shade.itch.io/16x16-puny-world">Puny World</a> by Shade (CC0).</footer></main><script>
+</style></head><body><main><header><h1>Visibility Laboratory · v0.3</h1><a href="./elevation-lab.html">Elevation lab</a></header><p>Walk along the low path behind the raised ridge. Switch visibility methods while the character is hidden.</p><div class="modes"><button id="reveal" aria-pressed="true">Local reveal</button><button id="silhouette" aria-pressed="false">X-ray silhouette</button><button id="inset" aria-pressed="false">Ground inset</button><button id="none" aria-pressed="false">No assistance</button></div><div class="stage"><canvas id="game" width="320" height="232" tabindex="0" aria-label="Terrain with a traveler and a low path behind a raised ridge"></canvas></div><div id="insetPanel" class="panel inset" hidden><canvas id="ground" width="112" height="112" aria-label="Overhead view of the character and nearby ground"></canvas><div class="desc"><strong>Local overhead view</strong><p>Shows the 7×7 tile area around the traveler. Rocks and higher ground stay in the main view. Tap a tile here to navigate.</p></div></div><section class="panel"><div class="status"><span class="pos" id="pos">X 1 · Y 3 · Z 0</span><span id="status" class="ready" aria-live="polite">Visible</span></div><p class="guide" id="guide">A small window reveals the traveler and nearby ground when genuine foreground scenery blocks the character.</p><div class="action-area"><div><div class="actions"><button id="hiddenSpot">Go behind ridge</button><button id="walkAcross">Walk across</button><button id="stairs">Climb ridge</button><button id="reset">Return to start</button></div><p class="small">Tap a visible tile or hold a direction. Keyboard: arrows / WASD.</p></div><div class="pad" aria-label="Movement controls"><button class="up" data-dir="0,-1" aria-label="Walk north">↑</button><button class="left" data-dir="-1,0" aria-label="Walk west">←</button><button id="stop" class="stop" aria-label="Stop walking">■</button><button class="right" data-dir="1,0" aria-label="Walk east">→</button><button class="down" data-dir="0,1" aria-label="Walk south">↓</button></div></div><p id="movementStatus" role="status" class="small" hidden></p></section><footer>Fixed 16×16 tiles · 16 px per Z. Elevation changes only on stairs; not the persistent game world. 16×16 art: <a href="https://merchant-shade.itch.io/16x16-puny-world">Puny World</a> by Shade (CC0).</footer></main><script>
 'use strict';
 const T=16,W=18,H=12,MX=16,MY=24,LIFT=16,DURATION=240;
 // The visibility lab treats the world as aligned 16px tops and 16px height steps.
@@ -10,6 +10,38 @@ const T=16,W=18,H=12,MX=16,MY=24,LIFT=16,DURATION=240;
 // the floor supporting the traveler must be rendered beneath the character.
 const sameCell=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y&&a.z===b.z;
 const EPS=1e-6;
+// Explicit, bidirectional connections. All other elevation edges are solid.
+// Each entry names the upper cell and its immediately southern lower stair landing.
+const STAIR_LINKS=Object.freeze([
+  Object.freeze([{x:9,y:8,z:3},{x:9,y:9,z:2}]),
+  Object.freeze([{x:9,y:9,z:2},{x:9,y:10,z:1}]),
+  Object.freeze([{x:9,y:10,z:1},{x:9,y:11,z:0}])
+]);
+function passable(c){return !!c&&!c.tree&&!c.water;}
+function hasStair(a,b){
+  return STAIR_LINKS.some(([upper,lower])=>(sameCell(a,upper)&&sameCell(b,lower))||(sameCell(a,lower)&&sameCell(b,upper)));
+}
+function canStep(a,b){
+  if(!passable(a)||!passable(b)||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)!==1)return false;
+  return a.z===b.z||Math.abs(a.z-b.z)===1&&hasStair(a,b);
+}
+function findRoute(start,goal,at,W){
+  if(!passable(start)||!passable(goal))return null;
+  const key=c=>c.y*W+c.x,queue=[start],prev=new Map([[key(start),null]]);
+  for(let i=0;i<queue.length;i++){
+    const a=queue[i];
+    if(key(a)===key(goal)){
+      const route=[];let c=a;
+      while(prev.get(key(c))){route.unshift(c);c=prev.get(key(c));}
+      return route;
+    }
+    for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+      const b=at(a.x+dx,a.y+dy);
+      if(canStep(a,b)&&!prev.has(key(b))){prev.set(key(b),a);queue.push(b);}
+    }
+  }
+  return null;
+}
 const REVEAL_ENTER=0.16;
 const REVEAL_EXIT=0.08;
 function isStairSupport(cell,actor,anchor,step,canStep){
@@ -17,10 +49,9 @@ function isStairSupport(cell,actor,anchor,step,canStep){
   // for its entire interpolation, not just on the first or final frame.
   if(step&&Math.abs(step.from.z-step.to.z)===1&&canStep(step.from,step.to)&&
     (sameCell(cell,step.from)||sameCell(cell,step.to)))return true;
-  // A directly connected higher stair landing is also the supporting walkway
-  // at the approach. Do not classify an unrelated cliff as a stair.
-  return !!anchor&&Math.abs(actor.x-cell.x)<=0.45&&cell.x===anchor.x&&
-    cell.y===anchor.y+1&&cell.y-actor.y<=1.35&&cell.z===anchor.z+1&&canStep(anchor,cell);
+  // Adjacent higher cliffs must not be exempt merely because a path touches them.
+  // The supported-step exception above requires a real stair link.
+  return false;
 }
 function terrainInFront(cell,actor,anchor,step,canStep){
   return cell.y>actor.y+EPS&&cell.z>actor.z+EPS&&!isStairSupport(cell,actor,anchor,step,canStep);
@@ -51,33 +82,36 @@ const map=Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>{
  if(x===9&&y===10)z=1;
  const tree=[[3,4],[14,4],[2,8],[15,8],[11,6]].some(([a,b])=>a===x&&b===y);
  const water=x>=1&&x<=3&&y>=10&&y<=11;
- return {x,y,z,tree,water,trail:y===3||x===9&&y>=5};
+ return {x,y,z,tree,water,trail:y===3||x===9&&y>=8};
 }));
 const at=(x,y)=>map[y]?.[x],zAt=(x,y)=>at(x,y)?.z??0,point=c=>[MX+c.x*T,MY+c.y*T-c.z*LIFT];
 let mode='reveal',actor={x:1,y:3,z:0},anchor=at(1,3),step=null,route=[],manual=null,lastTime=0,occluded=false,backPicks=[],frontPicks=[],avatarBox={x:0,y:0},facing=1;
 const messages={
- reveal:'A small feathered window reveals genuine concealment. Walkable steps, connected stair landings and minor edge overlaps do not activate it.',
+ reveal:'A small feathered window reveals genuine concealment. Walkable steps and minor edge overlaps do not activate it.',
  silhouette:'The scenery remains intact. The hidden portion of the traveler is shown as a gold silhouette.',
  inset:'The scenery remains intact. A separate overhead view appears while the character is hidden.',
  none:'No visibility assistance. The traveler can become completely hidden, but movement continues.'
 };
 const coords=c=>({x:c.x,y:c.y,z:c.z});
-function passable(c){return !!c&&!c.tree&&!c.water;}
-function canStep(a,b){if(!passable(b)||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)!==1)return false;return a.z===b.z||a.x===9&&b.x===9&&a.trail&&b.trail&&Math.abs(a.z-b.z)===1;}
-function pathTo(goal){if(!passable(goal))return;const start=step?.to??anchor;const key=c=>c.y*W+c.x,queue=[start],prev=new Map([[key(start),null]]);for(let i=0;i<queue.length;i++){const a=queue[i];if(key(a)===key(goal)){const p=[];let c=a;while(prev.get(key(c))){p.unshift(c);c=prev.get(key(c));}route=p;manual=null;return;}for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){const b=at(a.x+dx,a.y+dy);if(canStep(a,b)&&!prev.has(key(b))){prev.set(key(b),a);queue.push(b);}}}}
-function stop(){manual=null;route=[];}
+function feedback(message=''){const el=$('movementStatus');el.hidden=!message;el.textContent=message;}
+function pathTo(goal){
+  const next=findRoute(step?.to??anchor,goal,at,W);
+  manual=null;route=next??[];
+  feedback(next===null?'No walkable route to that tile. Use stairs to change elevation.':'');
+}
+function stop(){manual=null;route=[];feedback();}
 function reset(){stop();step=null;anchor=at(1,3);actor=coords(anchor);facing=1;occluded=false;render();}
-function setManual(dx,dy){route=[];manual=[dx,dy];}
-function nextStep(){let to;if(manual){to=at(anchor.x+manual[0],anchor.y+manual[1]);if(!canStep(anchor,to)){manual=null;return;}}else if(route.length){to=route.shift();if(!canStep(anchor,to)){route=[];return;}}else return;step={from:anchor,to,elapsed:0};if(to.x!==anchor.x)facing=Math.sign(to.x-anchor.x);}
+function setManual(dx,dy){route=[];manual=[dx,dy];feedback();if(!step)nextStep();}
+function nextStep(){let to;if(manual){to=at(anchor.x+manual[0],anchor.y+manual[1]);if(!canStep(anchor,to)){manual=null;feedback(to&&to.z!==anchor.z?'Cliff edge — use the stairs.':'Path blocked.');return;}}else if(route.length){to=route.shift();if(!canStep(anchor,to)){route=[];feedback('Path blocked.');return;}}else return;step={from:anchor,to,elapsed:0};if(to.x!==anchor.x)facing=Math.sign(to.x-anchor.x);}
 function advance(delta){if(!step)nextStep();if(!step)return;step.elapsed+=delta;const t=Math.min(1,step.elapsed/DURATION);actor={x:step.from.x+(step.to.x-step.from.x)*t,y:step.from.y+(step.to.y-step.from.y)*t,z:step.from.z+(step.to.z-step.from.z)*t};if(t===1){anchor=step.to;actor=coords(anchor);step=null;}}
 function frame(c,r){return [c*T,r*T];}
 function texture(ctx,sx,sy,x,y,w=T,h=T,sw=T,sh=T){ctx.drawImage(sheet,sx,sy,sw,sh,x,y,w,h);}
 function grass(c){const n=((c.x*31+c.y*17)>>>0)%9;return frame(n%3,Math.floor(n/3));}
 function surface(c){if(c.water){const bit=[[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]].reduce((m,[dx,dy,b])=>m|(at(c.x+dx,c.y+dy)?.water?b:0),0);const [a,b]=[[0,3],[0,2],[1,3],[7,2],[0,0],[0,1],[7,0],[7,1],[3,3],[9,2],[2,3],[8,2],[9,0],[9,1],[8,0],[8,1]][bit];return frame(a,b+10);}if(c.trail)return frame(11,1);return grass(c);}
 function drawTile(ctx,c,picks){const [x,y]=point(c);const south=zAt(c.x,c.y+1),n=c.z>zAt(c.x,c.y-1),w=c.z>zAt(c.x-1,c.y),e=c.z>zAt(c.x+1,c.y);
- for(let top=c.z;top>south;top--){const yy=MY+(c.y+1)*T-top*LIFT;const stairs=c.trail&&c.x===9&&c.z-south===1;if(stairs)texture(ctx,6*T,6*T,x,yy);else texture(ctx,T,6*T+3,x,yy,T,T,T,12);}
+ for(let top=c.z;top>south;top--){const yy=MY+(c.y+1)*T-top*LIFT;const stairs=hasStair(c,at(c.x,c.y+1));if(stairs)texture(ctx,6*T,6*T,x,yy);else texture(ctx,T,6*T+3,x,yy,T,T,T,12);}
  texture(ctx,...surface(c),x,y);
- if(!c.water){if(n)texture(ctx,T,4*T+9,x,y,T,3,T,3);if(w)texture(ctx,5,5*T,x,y,6,T,6,T);if(e)texture(ctx,2*T+5,5*T,x+10,y,6,T,6,T);if(c.z>south&&!(c.trail&&c.x===9&&c.z-south===1))texture(ctx,T,6*T+2,x,y+14,T,2,T,4);}
+ if(!c.water){if(n)texture(ctx,T,4*T+9,x,y,T,3,T,3);if(w)texture(ctx,5,5*T,x,y,6,T,6,T);if(e)texture(ctx,2*T+5,5*T,x+10,y,6,T,6,T);if(c.z>south&&!hasStair(c,at(c.x,c.y+1)))texture(ctx,T,6*T+2,x,y+14,T,2,T,4);}
  picks.push({x,y,w:T,h:T,c});
 }
 function drawTree(ctx,c){if(!c.tree)return;const [x,y]=point(c);ctx.drawImage(sheet,8*T,7*T,T,T,x-8,y-16,32,32);}
